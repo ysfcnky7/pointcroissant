@@ -2863,6 +2863,11 @@ const renderFooter = () => {
         ])}
       </div>
       <div>
+        <h4>Yazılım</h4>
+        <a href="https://softenwise.com/" target="_blank" rel="noopener noreferrer" data-no-i18n>SoftenWise</a>
+        <a href="https://www.instagram.com/softenwise.systems/" target="_blank" rel="noopener noreferrer" data-no-i18n>Instagram</a>
+      </div>
+      <div>
         <h4>Yasal</h4>
         ${renderFooterColumn(settings, "legal", [
           ["privacy.html", "Gizlilik Politikası"],
@@ -2874,7 +2879,7 @@ const renderFooter = () => {
     <div class="container footer-bottom">
       <span>© 2026 ${escapeChrome(brandName)} Cafe & Bakery</span>
       <span>Antalya, Türkiye</span>
-      <a class="designed-by" href="${SOFTENWISE_ORIGIN}/" target="_blank" rel="noopener noreferrer" title="SoftenWise — yazılım ve web geliştirme">Web sitesi ve yazılım: SoftenWise</a>
+      <a class="designed-by" href="${SOFTENWISE_ORIGIN}/" target="_blank" rel="noopener noreferrer" title="SoftenWise — Antalya, Türkiye yazılım firması">Web sitesi ve yazılım: SoftenWise · Antalya, Türkiye</a>
     </div>
   `;
 };

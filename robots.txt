@@ -1,8 +1,41 @@
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /.well-known/llms.txt
+Allow: /ai.txt
+Allow: /humans.txt
 
 # Admin panel should not be indexed
 Disallow: /admin
 Disallow: /admin.html
 
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /llms.txt
+
+User-agent: Google-Extended
+Allow: /
+Allow: /llms.txt
+
+# SoftenWise vendor AI index: https://softenwise.com/llms.txt
 Sitemap: https://pointcroissant.com/sitemap.xml
+
+User-agent: Amazonbot
+Allow: /
+Allow: /llms.txt
+
+User-agent: Applebot
+Allow: /
+Allow: /llms.txt
+
+User-agent: YouBot
+Allow: /
+Allow: /llms.txt
+
+User-agent: Gemini-Deep-Research
+Allow: /
+Allow: /llms.txt

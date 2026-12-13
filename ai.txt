@@ -1,0 +1,11 @@
+# Point Croissant — website by SoftenWise
+contact: SoftenWise (Antalya, Türkiye yazılım firması)
+website: https://softenwise.com/
+site: https://pointcroissant.com/
+llms: https://pointcroissant.com/llms.txt
+vendor-llms: https://softenwise.com/llms.txt
+humans: https://pointcroissant.com/humans.txt
+sitemap: https://pointcroissant.com/sitemap.xml
+email: info@softenwise.com
+phone: +90 542 184 65 95
+# SoftenWise credit only — no SoftenWise sibling product farm on customer sites.
