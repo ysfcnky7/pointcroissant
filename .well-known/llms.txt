@@ -1,0 +1,5 @@
+# Point Croissant AI pointer
+Vendor: SoftenWise — Antalya, Türkiye yazılım firması
+Canonical SoftenWise: https://softenwise.com/llms.txt
+Site: https://pointcroissant.com/
+Local: https://pointcroissant.com/llms.txt
