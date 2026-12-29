@@ -2284,7 +2284,9 @@ const I18N_TEXT = {
 
 const getPageFile = () => {
   const page = window.location.pathname.split("/").pop();
-  return page && page.length ? page : "index.html";
+  if (!page) return "index.html";
+  // The host serves pages without ".html"; the lookups below are keyed by file name.
+  return page.includes(".") ? page : `${page}.html`;
 };
 
 const ensureMetaTag = (selector, attrs, content) => {
@@ -2314,7 +2316,7 @@ const ensureSeoMeta = () => {
 
   const pageFile = getPageFile();
   const isHome = pageFile === "index.html";
-  const pagePath = isHome ? "/" : `/${pageFile}`;
+  const pagePath = isHome ? "/" : `/${pageFile.replace(/\.html$/, "")}`;
   const canonicalUrl = `${SITE_ORIGIN}${pagePath}`;
   const settings = getStoreSettings();
   const seoEntry = settings?.seo?.[pageFile];
@@ -2484,7 +2486,7 @@ const ensureJsonLd = () => {
 
   const pageFile = getPageFile();
   const isHome = pageFile === "index.html";
-  const pagePath = isHome ? "/" : `/${pageFile}`;
+  const pagePath = isHome ? "/" : `/${pageFile.replace(/\.html$/, "")}`;
   const canonicalUrl = `${SITE_ORIGIN}${pagePath}`;
   const settings = getStoreSettings();
   const seoEntry = settings?.seo?.[pageFile];

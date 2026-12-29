@@ -30,7 +30,12 @@ const bodyToHtml = (text) =>
     .map((part) => `<p>${inlineFormat(part).replaceAll("\n", "<br />")}</p>`)
     .join("");
 
-const currentPage = () => window.location.pathname.split("/").pop() || "index.html";
+const currentPage = () => {
+  const page = window.location.pathname.split("/").pop();
+  if (!page) return "index.html";
+  // The host serves pages without ".html"; the lookups below are keyed by file name.
+  return page.includes(".") ? page : `${page}.html`;
+};
 
 const renderGallery = () => {
   const grid = document.getElementById("gallery-grid");
@@ -149,7 +154,7 @@ const renderBlogDetail = () => {
   const titleEl = document.getElementById("blog-detail-title");
   const tagEl = document.getElementById("blog-detail-tag");
   if (!article) return;
-  const page = window.location.pathname.split("/").pop() || "index.html";
+  const page = currentPage();
   const params = new URLSearchParams(window.location.search);
   const posts = Store.loadBlog().filter((item) => item.published !== false);
   const post =

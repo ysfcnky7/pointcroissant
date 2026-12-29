@@ -17,7 +17,9 @@ const ensureCmsSchema = () => {
 
 const getPageKey = () => {
   const page = window.location.pathname.split("/").pop();
-  return page && page.length ? page : "index.html";
+  if (!page) return "index.html";
+  // The host serves pages without ".html"; the lookups below are keyed by file name.
+  return page.includes(".") ? page : `${page}.html`;
 };
 
 const loadCmsData = () => {
