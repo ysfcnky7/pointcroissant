@@ -174,7 +174,7 @@ const renderBlogDetail = () => {
     ${post.image ? `<img class="blog-cover" src="${escapeHtml(post.image)}" alt="${escapeHtml(loc(post.title))}" loading="lazy" decoding="async" />` : ""}
     ${bodyToHtml(loc(post.body))}
     <p>
-      <a class="btn btn-small" href="blog.html" data-no-i18n>${back[getLang()] || back.tr}</a>
+      <a class="btn btn-small" href="/blog" data-no-i18n>${back[getLang()] || back.tr}</a>
     </p>`;
   document.title = `${loc(post.title)} | Point Croissant`;
 };

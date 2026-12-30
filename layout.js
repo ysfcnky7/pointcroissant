@@ -2760,7 +2760,7 @@ const renderHeader = () => {
   host.innerHTML = `
     <a class="skip-link" href="#main-content">İçeriğe geç</a>
     <div class="container nav-wrap">
-      <a href="index.html" class="brand">
+      <a href="/" class="brand">
         <img src="${escapeChrome(logo)}" alt="${escapeChrome(brandName)} Logo" width="60" height="60" />
         <div>
           <strong data-no-i18n>${escapeChrome(brandName)}</strong>
@@ -2775,8 +2775,8 @@ const renderHeader = () => {
         ${links
           .map((link) =>
             fromStore
-              ? `<a href="${escapeChrome(link.href)}" data-no-i18n>${escapeChrome(link.label)}</a>`
-              : `<a href="${link.href}">${link.label}</a>`
+              ? `<a href="${escapeChrome(cleanHref(link.href))}" data-no-i18n>${escapeChrome(link.label)}</a>`
+              : `<a href="${cleanHref(link.href)}">${link.label}</a>`
           )
           .join("")}
         <div class="lang-switch" role="group" aria-label="Dil seçimi">
@@ -2786,11 +2786,17 @@ const renderHeader = () => {
           <button type="button" class="lang-btn" data-lang="ar">AR</button>
           <button type="button" class="lang-btn" data-lang="de">DE</button>
         </div>
-        <a class="btn btn-small" href="${escapeChrome(ctaHref)}" ${fromStore ? 'data-no-i18n' : ""}>${fromStore ? escapeChrome(ctaLabel) : "Sipariş Ver"}</a>
+        <a class="btn btn-small" href="${escapeChrome(cleanHref(ctaHref))}" ${fromStore ? 'data-no-i18n' : ""}>${fromStore ? escapeChrome(ctaLabel) : "Sipariş Ver"}</a>
       </nav>
     </div>
   `;
 };
+
+// The host redirects page.html to /page: link to the final address (saved links keep the file name).
+const cleanHref = (href) =>
+  String(href || "")
+    .replace(/^\/?index\.html(?=$|[?#])/, "/")
+    .replace(/^\/?([a-z0-9-]+)\.html(?=$|[?#])/, "/$1");
 
 const renderFooterColumn = (settings, group, fallback) => {
   const stored = Array.isArray(settings?.footerLinks?.[group])
@@ -2800,13 +2806,13 @@ const renderFooterColumn = (settings, group, fallback) => {
     return stored
       .map(
         (item) =>
-          `<a href="${escapeChrome(item.href)}" data-no-i18n>${escapeChrome(
+          `<a href="${escapeChrome(cleanHref(item.href))}" data-no-i18n>${escapeChrome(
             getStoreLocalized(item.label) || item.label?.tr || ""
           )}</a>`
       )
       .join("");
   }
-  return fallback.map(([href, label]) => `<a href="${href}">${label}</a>`).join("");
+  return fallback.map(([href, label]) => `<a href="${cleanHref(href)}">${label}</a>`).join("");
 };
 
 const renderFooter = () => {
